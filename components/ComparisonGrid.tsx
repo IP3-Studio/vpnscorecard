@@ -23,6 +23,8 @@ const QUICK_FILTERS: { id: string; label: string; test: (r: Row) => boolean }[] 
   { id: "wireguard", label: "WireGuard", test: (r) => r.score.cells.wireguard.verdict === "good" },
   { id: "nologs", label: "No traffic logs", test: (r) => r.score.cells.noLogsTraffic.verdict === "good" },
   { id: "noeyes", label: "Outside 14 Eyes", test: (r) => r.score.cells.jurisdiction.verdict === "good" },
+  { id: "crypto", label: "Accepts crypto", test: (r) => r.vpn.privacy.acceptsCrypto === "yes" },
+  { id: "monero", label: "Accepts Monero", test: (r) => r.vpn.privacy.acceptsMonero === "yes" },
   { id: "freetier", label: "Free tier", test: (r) => r.vpn.pricing.freeTier === "yes" },
 ];
 

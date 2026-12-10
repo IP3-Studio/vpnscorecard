@@ -25,7 +25,8 @@
     "anonymousSignup": "yes",
     "acceptsCrypto": "yes",
     "acceptsCash": "no",
-    "pgpKey": "unknown"
+    "pgpKey": "unknown",
+    "acceptsMonero": "yes"
   },
   "technical": {
     "openvpn": "yes",
