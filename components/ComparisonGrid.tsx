@@ -43,6 +43,23 @@ function ownerOf(vpn: Vpn): { label: string; group: boolean } | null {
   return { label: raw.split(/[(,;]/)[0].trim(), group: false };
 }
 
+/**
+ * Short marker for a provider whose traffic exits from infrastructure it does
+ * not run (a white-labelled network, another company's exit, or members'
+ * connections). Purely informational: it changes no score and no placement.
+ */
+function ArchTag({ vpn }: { vpn: Vpn }) {
+  if (!vpn.architectureTag) return null;
+  return (
+    <span
+      title={`Traffic exits via ${vpn.architectureTag}, not servers this provider runs itself.`}
+      className="inline-flex items-center rounded border border-zinc-300 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
+    >
+      {vpn.architectureTag}
+    </span>
+  );
+}
+
 function OwnerTag({ vpn }: { vpn: Vpn }) {
   const o = ownerOf(vpn);
   if (!o) return null;
@@ -87,6 +104,7 @@ function VpnCard({
                 {r.vpn.name}
               </Link>
               {r.vpn.type !== "provider" && <TypeBadge type={r.vpn.type} />}
+              <ArchTag vpn={r.vpn} />
               {r.vpn.concerns.length > 0 && <ConcernBadge />}
             </div>
             <div className="text-[11px] text-zinc-500">{r.vpn.jurisdiction.country}</div>
@@ -342,6 +360,7 @@ export function ComparisonGrid({ rows }: { rows: Row[] }) {
                           {r.vpn.name}
                         </Link>
                         {r.vpn.type !== "provider" && <TypeBadge type={r.vpn.type} />}
+                        <ArchTag vpn={r.vpn} />
                         {r.vpn.concerns.length > 0 && <ConcernBadge />}
                       </div>
                       <div className="text-[11px] text-zinc-500">

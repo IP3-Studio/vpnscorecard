@@ -3,6 +3,7 @@
   "name": "URnetwork",
   "website": "https://ur.io/",
   "tagline": "A US-run network whose traffic exits through other members' home internet connections rather than datacentre servers. Open source, post-quantum by default in the native apps, and audited by Cure53 in November 2026.",
+  "architectureTag": "Member exits",
   "status": "active",
   "verified": true,
   "concerns": [],
@@ -122,16 +123,49 @@
   "notes": "URnetwork is a conventional subscription sold on top of an unconventional network, which is why it is scored here as a provider rather than listed as infrastructure. BringYour, Inc. is an accountable operator with a jurisdiction, a logging policy and a published threat model, and UR Pro is an ordinary paid plan. What is unusual is the exit layer: traffic goes from the client, optionally through a volunteer-run extender, to the operator's platform, then out through a member's device, so websites see that member's residential address. Using the service and providing an exit are separate switches, and providing is off until a member turns it on. The same opted-in members also carry traffic for AI agents that buy access through URnetwork's MCP server, and those agent paths have no sealed session. Providers are rewarded through the UR protocol, which runs as Bittensor subnet 25. The member-exit model invites comparison with Hola, which this site flags, so the distinction matters: Hola conscripted free users by default and resold their bandwidth through a sister company, whereas URnetwork requires members to opt in, filters what can leave their line, and sells no data. The logging claim on the homepage is the weak point, and is marked as a contradiction here.",
   "lastVerified": "2026-12-10",
   "sources": [
-    { "label": "URnetwork (official site)", "url": "https://ur.io/" },
-    { "label": "How URnetwork works (overview)", "url": "https://ur.io/docs/overview" },
-    { "label": "URnetwork FAQ", "url": "https://ur.io/docs/faq" },
-    { "label": "URnetwork threat model", "url": "https://ur.io/docs/threat-model" },
-    { "label": "About your data", "url": "https://ur.io/docs/about-your-data" },
-    { "label": "Products and pricing", "url": "https://ur.io/products" },
-    { "label": "Ways to pay", "url": "https://ur.io/docs/ways-to-pay" },
-    { "label": "Cure53 pentest report URN-01 (November 2026)", "url": "https://cure53.de/pentest-report_urnetwork.pdf" },
-    { "label": "Audit announcement", "url": "https://ur.io/audit" },
-    { "label": "Source code (MPL-2.0)", "url": "https://github.com/urnetwork" },
-    { "label": "UR protocol, Bittensor subnet 25", "url": "https://ur.xyz/" }
+    {
+      "label": "URnetwork (official site)",
+      "url": "https://ur.io/"
+    },
+    {
+      "label": "How URnetwork works (overview)",
+      "url": "https://ur.io/docs/overview"
+    },
+    {
+      "label": "URnetwork FAQ",
+      "url": "https://ur.io/docs/faq"
+    },
+    {
+      "label": "URnetwork threat model",
+      "url": "https://ur.io/docs/threat-model"
+    },
+    {
+      "label": "About your data",
+      "url": "https://ur.io/docs/about-your-data"
+    },
+    {
+      "label": "Products and pricing",
+      "url": "https://ur.io/products"
+    },
+    {
+      "label": "Ways to pay",
+      "url": "https://ur.io/docs/ways-to-pay"
+    },
+    {
+      "label": "Cure53 pentest report URN-01 (November 2026)",
+      "url": "https://cure53.de/pentest-report_urnetwork.pdf"
+    },
+    {
+      "label": "Audit announcement",
+      "url": "https://ur.io/audit"
+    },
+    {
+      "label": "Source code (MPL-2.0)",
+      "url": "https://github.com/urnetwork"
+    },
+    {
+      "label": "UR protocol, Bittensor subnet 25",
+      "url": "https://ur.xyz/"
+    }
   ]
 }

@@ -3,6 +3,7 @@
   "name": "Obscura VPN",
   "website": "https://obscura.com/",
   "tagline": "A two-party relay VPN: Obscura runs the entry hop and can't see your traffic, while the exit is run by Mullvad and never sees your identity. Open source, audited by Cure53.",
+  "architectureTag": "Mullvad exit",
   "status": "active",
   "verified": true,
   "jurisdiction": {
@@ -99,9 +100,21 @@
   "notes": "Obscura VPN (by Sovereign Engineering Inc., founded by Carl Dong) uses a two-party relay: your traffic is WireGuard-encrypted end to end to a Mullvad-run exit, while Obscura's entry relay cannot decrypt it, so neither party alone can link your identity to your destination. Open source (github.com/Sovereign-Engineering/obscuravpn-client), audited by Cure53 in 2025. Login is a random account number with no email; payment by card, Bitcoin Lightning, or Monero. Windows and Linux are supported via downloadable WireGuard configs. Launched 11 February 2025.",
   "lastVerified": "2026-07-06",
   "sources": [
-    { "label": "Obscura VPN (official)", "url": "https://obscura.com/" },
-    { "label": "Obscura VPN pricing", "url": "https://obscura.com/pricing/" },
-    { "label": "Obscura's first independent audit, by Cure53", "url": "https://obscura.com/blog/obscuras-first-audit/" },
-    { "label": "TechRadar: Obscura VPN aces its first independent audit", "url": "https://www.techradar.com/vpn/vpn-services/obscura-vpn-just-aced-its-first-independent-audit" }
+    {
+      "label": "Obscura VPN (official)",
+      "url": "https://obscura.com/"
+    },
+    {
+      "label": "Obscura VPN pricing",
+      "url": "https://obscura.com/pricing/"
+    },
+    {
+      "label": "Obscura's first independent audit, by Cure53",
+      "url": "https://obscura.com/blog/obscuras-first-audit/"
+    },
+    {
+      "label": "TechRadar: Obscura VPN aces its first independent audit",
+      "url": "https://www.techradar.com/vpn/vpn-services/obscura-vpn-just-aced-its-first-independent-audit"
+    }
   ]
 }

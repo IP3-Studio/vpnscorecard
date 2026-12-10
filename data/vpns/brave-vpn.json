@@ -3,6 +3,7 @@
   "name": "Brave VPN",
   "website": "https://brave.com/firewall-vpn/",
   "tagline": "Brave's built-in Firewall + VPN, powered by Guardian. WireGuard-based with a privacy-preserving login, but both firms are US-based (Five Eyes).",
+  "architectureTag": "Guardian backend",
   "status": "active",
   "verified": true,
   "jurisdiction": {
