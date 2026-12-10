@@ -139,6 +139,13 @@ export const VpnSchema = z.object({
       anonymousSignup: Tri.default("unknown"),
       acceptsCash: Tri.default("unknown"),
       acceptsCrypto: Tri.default("unknown"),
+      /**
+       * Whether Monero (XMR) is accepted by name. Kept separate from
+       * acceptsCrypto because "we take crypto" often means Bitcoin through a
+       * processor, which is traceable; Monero is the materially private one.
+       * Only set to yes where the provider names Monero itself.
+       */
+      acceptsMonero: Tri.default("unknown"),
       pgpKey: Tri.default("unknown"),
     })
     .prefault({}),
