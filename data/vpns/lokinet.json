@@ -1,0 +1,127 @@
+{
+  "slug": "lokinet",
+  "name": "Lokinet",
+  "website": "https://lokinet.org/",
+  "tagline": "A decentralised onion router working at the IP layer over staked service nodes. Hosts .loki services and can reach ordinary websites through exit nodes, though free public exits have become scarce.",
+  "status": "active",
+  "type": "network",
+  "verified": true,
+  "concerns": [],
+  "mitigating": [],
+  "jurisdiction": {
+    "country": "Switzerland (Session Technology Foundation), formerly Australia (OPTF)",
+    "eyes": "none",
+    "enemyOfInternet": "no"
+  },
+  "company": {
+    "parent": "Originally built by the Oxen Privacy Tech Foundation, an Australian not-for-profit. The successor, Session Router, is published by the Session Technology Foundation, a Swiss foundation. Service nodes are run by independent operators who must stake.",
+    "founded": 2018
+  },
+  "logging": {
+    "traffic": "unknown",
+    "dns": "unknown",
+    "timestamps": "unknown",
+    "bandwidth": "unknown",
+    "ip": "unknown",
+    "summary": "There is no published no-logs policy. The terms of service say it is impossible for the project to analyse or monitor what you access over Lokinet, which follows from the onion-routing design rather than from a policy commitment. As with any onion network, an exit node operator sees where the traffic it carries is going, and nothing documents what exit operators may keep."
+  },
+  "privacy": {
+    "anonymousSignup": "yes",
+    "acceptsCash": "no",
+    "acceptsCrypto": "yes",
+    "acceptsMonero": "no",
+    "pgpKey": "unknown"
+  },
+  "technical": {
+    "openvpn": "no",
+    "wireguard": "no",
+    "ikev2": "no",
+    "proprietaryProtocol": "The Low Latency Anonymous Routing Protocol (LLARP), an onion router that operates on IP packets rather than per-application, so any traffic on the device can be routed. Paths run over staked service nodes, with .loki names for hidden services (SNApps).",
+    "multihop": "yes",
+    "obfuscation": "unknown",
+    "killSwitch": "unknown",
+    "ownDns": "yes",
+    "ramOnly": "unknown",
+    "portForwarding": "no",
+    "p2p": "unknown",
+    "ipv6": "supported",
+    "postQuantum": "no",
+    "postQuantumNote": "Lokinet itself has no post-quantum protection, and its release notes never mention it. The successor rewrite, Session Router, added forward-secret post-quantum sessions in version 1.1.0 (October 2026), mixing an ML-KEM-768 key encapsulation into an X25519 handshake to resist harvest-now-decrypt-later attacks. The two are easily conflated because Session Router is the renamed continuation of Lokinet, but the client that currently supports exits to the open internet is the one without post-quantum protection."
+  },
+  "encryption": {
+    "handshake": "Not published in the user documentation"
+  },
+  "transparency": {
+    "openSourceClients": "yes",
+    "audits": [],
+    "transparencyReport": "unknown",
+    "courtTested": "no",
+    "realWorldNoLog": "No independent security audit has been published, and no seizure or subpoena case has tested it. There is no central operator holding user records, since paths run over independently staked service nodes. The client is open source under GPL-3.0."
+  },
+  "infra": {
+    "linux": "cli"
+  },
+  "pricing": {
+    "freeTier": "yes",
+    "bestPlanTerm": "Free to use. Service node operators must stake on the Session Network, and .loki names cost tokens."
+  },
+  "ethics": {
+    "contradictoryLogging": "no",
+    "falseClaims": "no"
+  },
+  "bestFor": [
+    "People who want onion routing applied to the whole device rather than one browser",
+    "Reaching .loki hidden services alongside ordinary websites",
+    "Anyone who wants a staked, decentralised relay network with no company able to see their traffic"
+  ],
+  "notFor": [
+    "Anyone who needs reliable clearnet browsing today, given how few free exit nodes remain",
+    "Linux users who want a graphical client, since that project is abandoned",
+    "People who want post-quantum protection now: that is in the successor, which cannot yet reach the open internet"
+  ],
+  "pros": [
+    "Onion routing at the IP layer, so it covers the whole device rather than a single application",
+    "Reaches ordinary websites through exit nodes where one is available, and hosts .loki hidden services",
+    "Service nodes must stake to take part, which gives operators something at risk",
+    "Open source under GPL-3.0, backed by a not-for-profit foundation rather than a commercial operator",
+    "Still maintained through the network migration: the July 2025 release repointed the bootstrap list at Session Technology Foundation servers",
+    "Its successor, Session Router, has shipped hybrid post-quantum session encryption, so the lineage is advancing even while this client is not"
+  ],
+  "cons": [
+    "Free public exit nodes have become scarce, so reaching ordinary websites may mean finding a paid exit or staying inside .loki services. The project's own releases describe service-node churn and a dropped bootstrap relay, which is consistent with a thinning network",
+    "The Linux GUI is effectively abandoned: its repository was last touched in November 2022, leaving command-line use on Linux",
+    "The post-quantum work that makes this family interesting is in Session Router, not in the Lokinet client that currently has exit support",
+    "Mid-transition: Session Router is a ground-up rewrite that runs alongside Lokinet rather than replacing it, and does not yet have exit support",
+    "No independent security audit has been published",
+    "No written no-logs policy, and nothing documents what an exit operator can see or keep",
+    "Documentation still refers to Oxen and OXEN staking, which the migration to the Session Network has superseded"
+  ],
+  "notes": "Lokinet is an onion router that works on IP packets rather than per application, so anything on the device can be routed, and the network also hosts .loki hidden services. Paths run over service nodes that must stake to take part. The project is mid-transition and the two halves of it have opposite strengths. The Lokinet client is the one that supports exits to the open internet, but it has no post-quantum protection and its Linux GUI has been untouched since 2022. Session Router, the ground-up rewrite published by the Session Technology Foundation, added hybrid post-quantum session encryption with ML-KEM-768 in October 2026, but its own release notes say it does not yet have feature parity and that exit support is still a work in progress, so it runs alongside Lokinet rather than replacing it. Meanwhile the Oxen network Lokinet originally ran on was wound down in favour of the Session Network, and free public exit nodes have become scarce, which in practice limits many users to paid exits or to .loki services. Listed as infrastructure and not scored, because there is no single operator with a no-logs policy, jurisdiction or server fleet to rate.",
+  "lastVerified": "2026-12-10",
+  "sources": [
+    {
+      "label": "Lokinet (official site)",
+      "url": "https://lokinet.org/"
+    },
+    {
+      "label": "Lokinet FAQ",
+      "url": "https://lokinet.org/faq"
+    },
+    {
+      "label": "Lokinet source code (GPL-3.0)",
+      "url": "https://github.com/oxen-io/lokinet"
+    },
+    {
+      "label": "Session Router, the successor rewrite",
+      "url": "https://github.com/session-foundation/session-router"
+    },
+    {
+      "label": "Oxen development transitioning to Session Token",
+      "url": "https://oxen.io/blog/development-is-transitioning-to-session-token"
+    },
+    {
+      "label": "Session Router 1.1.0 release notes (post-quantum sessions)",
+      "url": "https://github.com/session-foundation/session-router/releases"
+    }
+  ]
+}
