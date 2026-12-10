@@ -1,0 +1,137 @@
+{
+  "slug": "urnetwork",
+  "name": "URnetwork",
+  "website": "https://ur.io/",
+  "tagline": "A US-run network whose traffic exits through other members' home internet connections rather than datacentre servers. Open source, post-quantum by default in the native apps, and audited by Cure53 in November 2026.",
+  "status": "active",
+  "verified": true,
+  "concerns": [],
+  "mitigating": [],
+  "jurisdiction": {
+    "country": "United States",
+    "eyes": "five",
+    "enemyOfInternet": "no"
+  },
+  "company": {
+    "parent": "BringYour, Inc. (Delaware, USA), operating as URnetwork. The underlying UR protocol runs as Bittensor subnet 25.",
+    "founded": 2024
+  },
+  "logging": {
+    "traffic": "none",
+    "dns": "none",
+    "timestamps": "some",
+    "bandwidth": "some",
+    "ip": "some",
+    "summary": "No traffic flow is logged, and the transfer ledger has no field for a destination, host, URL, SNI or port. What is kept is still substantial: account details, a keyed one-way hash of the /29 (IPv4) or /56 (IPv6) block you connect from, an approximate city per connection, which providers carried you, and byte counts. The threat model adds connection rows held about 8 hours and audit rows 180 days. DNS goes over DoH through the tunnel to Cloudflare, Quad9 or DNS.SB, so a third party sees the queries arriving from the provider's address rather than yours."
+  },
+  "privacy": {
+    "anonymousSignup": "yes",
+    "acceptsCash": "no",
+    "acceptsCrypto": "yes",
+    "pgpKey": "unknown"
+  },
+  "technical": {
+    "openvpn": "no",
+    "wireguard": "yes",
+    "ikev2": "no",
+    "proprietaryProtocol": "The URnetwork connect protocol: TLS 1.3 or QUIC from the client to the operator's platform, optionally via a volunteer-run extender, then on to a member's device that acts as the exit. In the native apps the client and that member run their own TLS 1.3 session end to end inside the path, so the operator relays ciphertext. WireGuard is offered to Pro subscribers only, as a bridge endpoint for stock WireGuard clients, and that bridge has no sealed session.",
+    "multihop": "yes",
+    "obfuscation": "yes",
+    "killSwitch": "yes",
+    "ownDns": "no",
+    "ramOnly": "no",
+    "portForwarding": "unknown",
+    "p2p": "no",
+    "ipv6": "unknown",
+    "postQuantum": "yes",
+    "postQuantumNote": "Hybrid X25519MLKEM768 on the client-to-provider session in the Android, iOS, macOS, Windows and Linux apps, on by default since v2026.11.27. A provider that cannot establish the sealed session is skipped rather than used unsealed. Not available in the browser extension, the web app, the hosted proxies or the WireGuard bridge. Identity keys are Ed25519."
+  },
+  "encryption": {
+    "dataCipher": "AES-256-GCM on the sealed client-to-provider session; TLS 1.3 or QUIC on the client-to-platform channel",
+    "handshake": "X25519MLKEM768 (hybrid post-quantum) for the sealed session; Ed25519 identity keys"
+  },
+  "transparency": {
+    "openSourceClients": "yes",
+    "audits": [
+      {
+        "firm": "Cure53",
+        "year": 2026,
+        "scope": "White-box test and source-code audit of the connect protocol, data plane, session encryption and peer identity. Four auditors, 22 auditor-days. Nine findings (eight High, one Medium), each marked fixed and verified by Cure53. Verdict: the security posture is \"mixed\".",
+        "url": "https://cure53.de/pentest-report_urnetwork.pdf"
+      },
+      {
+        "firm": "Leviathan Security Group",
+        "year": 2025,
+        "scope": "Android app assessment under Google's App Defense Alliance MASA programme at assurance level AL2. Passed, but Leviathan notes it should not be read as a holistic security evaluation. Android only.",
+        "url": "https://ur.io/docs/faq"
+      },
+      {
+        "firm": "Independent firm (unnamed)",
+        "year": 2025,
+        "scope": "Credentialed manual penetration test of the web application and API against the OWASP Top 10, with a review of ASVS controls (April to May 2025).",
+        "url": "https://ur.io/docs/faq"
+      }
+    ],
+    "transparencyReport": "no",
+    "courtTested": "no",
+    "realWorldNoLog": "No seizure, subpoena or court case has tested the claims, and URnetwork's own threat model states there is no warrant canary, no transparency report and no published law-enforcement process. Of the three audits, only Cure53 examined the data path and protocol; the threat model says the two 2025 assessments \"neither examined the data path or the protocol\". Cure53 described its own coverage as best-effort, and said its results do not establish resistance to traffic analysis. What can be checked instead is the code: the clients, SDK, connect engine and server are public under MPL-2.0, and F-Droid rebuilds the Android app from source."
+  },
+  "infra": {
+    "linux": "gui"
+  },
+  "pricing": {
+    "monthlyUsd": 5,
+    "bestPerMonthUsd": 3.33,
+    "bestPlanTerm": "UR Pro at $40 a year (10 TiB a month on top of the free allowance). Reduced regional pricing of $4 a year applies in many countries. The free tier is 30 GiB a day with no card and no ads, and stops at the limit rather than throttling.",
+    "freeTrialDays": 14,
+    "freeTier": "yes"
+  },
+  "ethics": {
+    "contradictoryLogging": "yes",
+    "falseClaims": "no"
+  },
+  "bestFor": [
+    "People who want to exit from a residential connection rather than a datacentre range that sites can recognise and block",
+    "Networks that block VPNs, where volunteer-run extenders answer on ordinary service ports",
+    "Anyone who wants a real free tier, an email-free account and the option to pay in Monero or shielded Zcash"
+  ],
+  "notFor": [
+    "Torrenting, SSH and most ports below 1024, which are filtered to protect the members whose connections carry the traffic",
+    "Anyone who needs the operator unable to read their traffic outside the native apps: the browser extension, web app, hosted proxies and WireGuard bridge have no sealed session",
+    "People who want a provider outside US jurisdiction, or one that publishes a transparency report or warrant canary"
+  ],
+  "pros": [
+    "Audited by Cure53 in November 2026 across the protocol and data plane, with all nine findings fixed and re-verified",
+    "Hybrid post-quantum key exchange on by default in all five native apps, and a provider that cannot establish the sealed session is skipped rather than used unsealed",
+    "Open source under MPL-2.0 across the clients, SDK, connect engine and server, with reproducible Android builds on F-Droid",
+    "Sharing your connection is opt-in and off until you switch it on, Wi-Fi only unless you allow cellular, which is the opposite of the Hola model",
+    "A filter on both the user's and the member's device drops BitTorrent, known malware and botnet destinations and most low ports, so members do not inherit strangers' legal risk",
+    "Free tier of 30 GiB a day with no card and no ads, and an email-free account recoverable only by seed phrase",
+    "An unusually candid threat model that documents the operator's own blind spots rather than hiding them"
+  ],
+  "cons": [
+    "The homepage says plainly \"We keep no logs\", while the documentation lists an approximate city per connection, provider associations, a hashed address block and byte counts. The company means no traffic-flow logs, but the headline claim does not say so",
+    "US company that can be compelled to hand over what it stores, and there is no transparency report, warrant canary or published law-enforcement process",
+    "Nothing verifies that the providers offered to a client are independent of each other or of the operator, and the threat model concedes that operator-run providers would be undetectable",
+    "Exits are members' home connections, and that member sees the destination IP, port and TLS SNI of the traffic it carries, as an ISP would",
+    "Kill switch exists on every platform but starts switched off, including in the browser extension",
+    "Only the Cure53 audit covered the data path, its coverage was best-effort, and it does not establish resistance to traffic analysis",
+    "Crypto payments are linked to the account they paid for, for 30 days after crediting",
+    "No RAM-only servers, DNS resolves on third-party resolvers, and speed depends on each member's home uplink"
+  ],
+  "notes": "URnetwork is a conventional subscription sold on top of an unconventional network, which is why it is scored here as a provider rather than listed as infrastructure. BringYour, Inc. is an accountable operator with a jurisdiction, a logging policy and a published threat model, and UR Pro is an ordinary paid plan. What is unusual is the exit layer: traffic goes from the client, optionally through a volunteer-run extender, to the operator's platform, then out through a member's device, so websites see that member's residential address. Using the service and providing an exit are separate switches, and providing is off until a member turns it on. The same opted-in members also carry traffic for AI agents that buy access through URnetwork's MCP server, and those agent paths have no sealed session. Providers are rewarded through the UR protocol, which runs as Bittensor subnet 25. The member-exit model invites comparison with Hola, which this site flags, so the distinction matters: Hola conscripted free users by default and resold their bandwidth through a sister company, whereas URnetwork requires members to opt in, filters what can leave their line, and sells no data. The logging claim on the homepage is the weak point, and is marked as a contradiction here.",
+  "lastVerified": "2026-12-10",
+  "sources": [
+    { "label": "URnetwork (official site)", "url": "https://ur.io/" },
+    { "label": "How URnetwork works (overview)", "url": "https://ur.io/docs/overview" },
+    { "label": "URnetwork FAQ", "url": "https://ur.io/docs/faq" },
+    { "label": "URnetwork threat model", "url": "https://ur.io/docs/threat-model" },
+    { "label": "About your data", "url": "https://ur.io/docs/about-your-data" },
+    { "label": "Products and pricing", "url": "https://ur.io/products" },
+    { "label": "Ways to pay", "url": "https://ur.io/docs/ways-to-pay" },
+    { "label": "Cure53 pentest report URN-01 (November 2026)", "url": "https://cure53.de/pentest-report_urnetwork.pdf" },
+    { "label": "Audit announcement", "url": "https://ur.io/audit" },
+    { "label": "Source code (MPL-2.0)", "url": "https://github.com/urnetwork" },
+    { "label": "UR protocol, Bittensor subnet 25", "url": "https://ur.xyz/" }
+  ]
+}
