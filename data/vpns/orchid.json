@@ -1,0 +1,132 @@
+{
+  "slug": "orchid",
+  "name": "Orchid",
+  "website": "https://www.orchid.com/",
+  "tagline": "A pay-as-you-go decentralised bandwidth marketplace. Independent providers stake OXT to sell bandwidth, and you pay per use through on-chain nanopayments rather than a subscription.",
+  "status": "active",
+  "type": "network",
+  "verified": true,
+  "concerns": [],
+  "mitigating": [],
+  "jurisdiction": {
+    "country": "United States (Orchid Technologies, Delaware)",
+    "eyes": "five",
+    "enemyOfInternet": "no"
+  },
+  "company": {
+    "parent": "Orchid Technologies, a Delaware C-Corp based in San Francisco. Node operators are independent.",
+    "founded": 2017
+  },
+  "logging": {
+    "traffic": "unknown",
+    "dns": "unknown",
+    "timestamps": "unknown",
+    "bandwidth": "unknown",
+    "ip": "unknown",
+    "summary": "Orchid's mobile privacy policy says network activity data stays on your device and is not collected by the company, but that policy was last updated in 2019. There is no network-wide no-logs guarantee: Orchid's own FAQ warns that a provider may keep logs, that such logs could be sold, and that it is hard to know who is keeping them. Separately, nanopayment settlement is public: when a winning ticket pays out, the user address, the provider address and a timestamp are written on-chain."
+  },
+  "privacy": {
+    "anonymousSignup": "yes",
+    "acceptsCash": "no",
+    "acceptsCrypto": "yes",
+    "acceptsMonero": "no",
+    "pgpKey": "unknown"
+  },
+  "technical": {
+    "openvpn": "yes",
+    "wireguard": "yes",
+    "ikev2": "no",
+    "proprietaryProtocol": "The Orchid protocol runs over WebRTC, with WireGuard and OpenVPN usable as hops inside a multi-hop route. Providers are selected at random from a staked directory, weighted by stake.",
+    "multihop": "yes",
+    "obfuscation": "unknown",
+    "killSwitch": "unknown",
+    "ownDns": "unknown",
+    "ramOnly": "unknown",
+    "portForwarding": "unknown",
+    "p2p": "unknown",
+    "ipv6": "unknown",
+    "postQuantum": "no"
+  },
+  "encryption": {
+    "handshake": "Not published in the user documentation"
+  },
+  "transparency": {
+    "openSourceClients": "yes",
+    "audits": [
+      {
+        "firm": "Consensys Diligence",
+        "year": 2019,
+        "scope": "Orchid network protocol and contracts, not the apps or node software",
+        "url": "https://www.orchid.com/oxt/"
+      },
+      {
+        "firm": "Certora",
+        "year": 2019,
+        "scope": "Smart contract verification, not the apps or node software",
+        "url": "https://www.orchid.com/oxt/"
+      }
+    ],
+    "transparencyReport": "unknown",
+    "courtTested": "no",
+    "realWorldNoLog": "No seizure or subpoena has tested it, and there is no single operator holding user records to subpoena. The published audits cover the protocol and contracts rather than the client apps or the provider software, so the part that actually carries traffic is unaudited."
+  },
+  "infra": {
+    "linux": "none"
+  },
+  "pricing": {
+    "freeTier": "no",
+    "bestPlanTerm": "No subscription. You top up an account and pay per use, with preset top-ups settled in xDAI."
+  },
+  "ethics": {
+    "contradictoryLogging": "no",
+    "falseClaims": "no"
+  },
+  "bestFor": [
+    "People who want to pay only for what they use, with no account and no subscription",
+    "Routing through more than one independent provider so no single hop sees both ends",
+    "Crypto-native users comfortable topping up an on-chain balance"
+  ],
+  "notFor": [
+    "Anyone who needs a guarantee that no hop keeps logs, which Orchid explicitly does not give",
+    "People who want their payment metadata kept off a public ledger",
+    "Linux users, and Windows users who want more than an early command-line beta"
+  ],
+  "pros": [
+    "Pay-as-you-go with no subscription and no account to create",
+    "Multi-hop routes across independent providers, with WireGuard and OpenVPN usable as hops",
+    "All code open source under AGPL-3.0, with the main repository still updated in late 2026",
+    "Providers must stake OXT to be listed, which gives them something to lose for bad behaviour"
+  ],
+  "cons": [
+    "No network-wide no-logs guarantee: the FAQ concedes a provider may keep logs and that it is hard to know who does",
+    "Nanopayment settlement writes the user address, provider address and a timestamp to a public blockchain",
+    "The app ships with a default provider list curated by Orchid, so the default experience is not fully decentralised",
+    "The published audits cover the protocol and contracts, not the apps or the node software",
+    "The mobile privacy policy was last updated in 2019",
+    "iOS, macOS and Android only in practice; Windows is an early command-line beta and Linux is not offered"
+  ],
+  "notes": "Orchid is a bandwidth marketplace rather than a VPN company. Orchid Technologies, a Delaware C-Corp, builds the app, runs the account service and curates the default provider list, but the providers that carry traffic are independent operators who stake OXT in an Ethereum directory contract and are selected at random, weighted by stake. Users pay per use through probabilistic nanopayments instead of a subscription. The homepage now presents Orchid as a wider marketplace for AI, storage and bandwidth, with the VPN as one product. Listed as infrastructure and not scored, because there is no single operator whose no-logs policy, jurisdiction or server fleet could be rated: Orchid's own documentation says it cannot vouch for what individual providers keep.",
+  "lastVerified": "2026-12-10",
+  "sources": [
+    {
+      "label": "Orchid (official site)",
+      "url": "https://www.orchid.com/"
+    },
+    {
+      "label": "Orchid VPN",
+      "url": "https://www.orchid.com/vpn/"
+    },
+    {
+      "label": "Orchid documentation and FAQ",
+      "url": "https://docs.orchid.com/en/latest/faq/"
+    },
+    {
+      "label": "OXT token and audits",
+      "url": "https://www.orchid.com/oxt/"
+    },
+    {
+      "label": "Source code (AGPL-3.0)",
+      "url": "https://github.com/OrchidTechnologies/orchid"
+    }
+  ]
+}

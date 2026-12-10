@@ -36,7 +36,7 @@
     "obfuscation": "yes",
     "killSwitch": "yes",
     "ownDns": "yes",
-    "ramOnly": "unknown",
+    "ramOnly": "yes",
     "ipv6": "unknown",
     "ikev2": "yes",
     "postQuantum": "yes",
@@ -103,7 +103,7 @@
     "Only a 3-day refund window",
     "Retains monthly bandwidth totals to enforce data caps"
   ],
-  "notes": "A 2021 incident saw two servers seized in Ukraine; Windscribe responded by hardening server security and rolling out its FreshScribe stack.",
+  "notes": "A 2021 incident saw two servers seized in Ukraine; Windscribe responded by hardening server security and rolling out its FreshScribe stack. Windscribe's FreshScribe stack uses RAM-disk VPN servers, named as an audited component in its July 2024 announcement. That post said the new stack would reach all users in select locations from mid-July 2024, with the entire fleet expected to be upgraded by the end of Q3 2024. We could not find a published notice confirming the fleet-wide rollout completed.",
   "lastVerified": "2026-06-17",
   "sources": [
     {
@@ -117,6 +117,10 @@
     {
       "label": "Windscribe (official)",
       "url": "https://windscribe.com"
+    },
+    {
+      "label": "FreshScribe: next-generation VPN infrastructure (July 2024)",
+      "url": "https://windscribe.com/blog/freshscribe-next-generation-vpn-infrastructure-2/"
     }
   ]
 }
