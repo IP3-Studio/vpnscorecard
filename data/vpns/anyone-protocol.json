@@ -1,0 +1,120 @@
+{
+  "slug": "anyone-protocol",
+  "name": "Anyone Protocol",
+  "website": "https://www.anyone.io/",
+  "tagline": "A decentralised onion-routing network, formerly ATOR, built on Tor-derived relay software. Independent operators lock $ANYONE tokens to run relays and exits, and earn rewards for uptime.",
+  "status": "active",
+  "type": "network",
+  "verified": true,
+  "concerns": [],
+  "mitigating": [],
+  "jurisdiction": {
+    "country": "Not stated (The Foundation For Anyone)",
+    "eyes": "unknown",
+    "enemyOfInternet": "no"
+  },
+  "company": {
+    "parent": "The Foundation For Anyone, which publishes the tokenomics and builds on work from ATOR Labs. Neither entity states where it is based. Relays are run by independent operators.",
+    "founded": 2023
+  },
+  "logging": {
+    "traffic": "unknown",
+    "dns": "unknown",
+    "timestamps": "unknown",
+    "bandwidth": "unknown",
+    "ip": "unknown",
+    "summary": "The marketing pages say activity is never stored, tracked or sold, but the documentation makes no technical no-logs claim and the security page is nearly empty. As with any onion network, each relay knows only the previous and next hop, while the exit relay sees where traffic is going; the documentation does not say what an exit operator can see of the content or what they may keep."
+  },
+  "privacy": {
+    "anonymousSignup": "yes",
+    "acceptsCash": "no",
+    "acceptsCrypto": "yes",
+    "acceptsMonero": "no",
+    "pgpKey": "unknown"
+  },
+  "technical": {
+    "openvpn": "no",
+    "wireguard": "no",
+    "ikev2": "no",
+    "proprietaryProtocol": "Onion routing across three hops, using relay software derived from Tor: the configuration uses Tor-style settings such as ORPort and ExitPolicy, and releases follow Tor's version numbering. Clients connect through a SOCKS5 proxy.",
+    "multihop": "yes",
+    "obfuscation": "unknown",
+    "killSwitch": "unknown",
+    "ownDns": "unknown",
+    "ramOnly": "unknown",
+    "portForwarding": "no",
+    "p2p": "no",
+    "ipv6": "unknown",
+    "postQuantum": "no"
+  },
+  "encryption": {
+    "handshake": "Not published in the user documentation"
+  },
+  "transparency": {
+    "openSourceClients": "yes",
+    "audits": [],
+    "transparencyReport": "unknown",
+    "courtTested": "no",
+    "realWorldNoLog": "No independent security audit has been published, though a bug bounty programme exists. No seizure or subpoena case has tested the network. The relay code is public and still being released, most recently in December 2026, but the repository declares no standard licence."
+  },
+  "infra": {
+    "linux": "cli"
+  },
+  "pricing": {
+    "freeTier": "yes",
+    "bestPlanTerm": "No subscription is published for users. Relay operators must lock 100 $ANYONE tokens for at least 180 days, with a 14-day unstaking period."
+  },
+  "ethics": {
+    "contradictoryLogging": "unknown",
+    "falseClaims": "unknown"
+  },
+  "bestFor": [
+    "People who want Tor-style onion routing with an incentive layer for relay operators",
+    "Operators who want to be paid for running a relay or exit",
+    "Developers who want an SDK for routing application traffic through an onion network"
+  ],
+  "notFor": [
+    "Anyone who needs an audited network, since none has been published",
+    "People who want clear platform support, as the site and docs disagree about which apps ship",
+    "Anyone who wants a named jurisdiction behind the project"
+  ],
+  "pros": [
+    "Onion routing over three hops across independent relays, with exits that reach the open internet",
+    "Relay software is public and actively released, with a release as recent as December 2026",
+    "Operators must lock tokens to run a relay, which gives them something at stake",
+    "Published exit-relay guidance, including a reduced exit policy that blocks high-abuse ports",
+    "A bug bounty programme exists"
+  ],
+  "cons": [
+    "No independent security audit has been published, and the security page is close to empty",
+    "The repository declares no recognised open-source licence, despite the site calling the code open source",
+    "Neither The Foundation For Anyone nor ATOR Labs states where it is based",
+    "The marketing claim that data is never stored or tracked is not backed by any technical documentation",
+    "The site and the docs disagree on which apps actually ship, with several platforms listed as coming soon",
+    "The user-facing documentation never explains exit relays, so the way traffic reaches ordinary websites is only described in the operator guides"
+  ],
+  "notes": "Anyone Protocol, formerly ATOR, is a decentralised onion-routing network with a token incentive layer. The relay software is derived from Tor: configuration uses Tor-style directives such as ORPort and ExitPolicy, the binary is named anon, and releases follow Tor's version numbering, although the project does not describe itself as a fork. Traffic reaches ordinary websites through exit relays, which the operator documentation describes as the final hop where traffic enters the open internet. Relay operators must lock 100 $ANYONE tokens for at least 180 days and earn rewards for uptime. The gap is accountability: no audit, no licence declared on the main repository, no stated jurisdiction, and no technical backing for the privacy claims on the marketing pages. Listed as infrastructure and not scored, because there is no single operator with a policy or jurisdiction to rate.",
+  "lastVerified": "2026-12-10",
+  "sources": [
+    {
+      "label": "Anyone Protocol (official site)",
+      "url": "https://www.anyone.io/"
+    },
+    {
+      "label": "Anyone documentation",
+      "url": "https://docs.anyone.io/"
+    },
+    {
+      "label": "Exit relay guidelines",
+      "url": "https://docs.anyone.io/relay/guidelines/exit-guidelines.md"
+    },
+    {
+      "label": "Relay lock requirement",
+      "url": "https://docs.anyone.io/tokenomics/relay-rewards/lock-requirement.md"
+    },
+    {
+      "label": "Relay source code",
+      "url": "https://github.com/anyone-protocol/ator-protocol"
+    }
+  ]
+}

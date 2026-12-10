@@ -1,0 +1,115 @@
+{
+  "slug": "belnet",
+  "name": "BelNet",
+  "website": "https://belnet.beldex.io/",
+  "tagline": "A decentralised VPN from the Beldex project that uses onion routing over community-run exit nodes, built on code derived from Lokinet and released under GPL-3.0.",
+  "status": "active",
+  "type": "network",
+  "verified": true,
+  "concerns": [],
+  "mitigating": [],
+  "jurisdiction": {
+    "country": "Not stated (Beldex International Inc)",
+    "eyes": "unknown",
+    "enemyOfInternet": "no"
+  },
+  "company": {
+    "parent": "Beldex International Inc. Its location is not stated on the project's own pages. Exit nodes are run by community operators.",
+    "founded": 2019
+  },
+  "logging": {
+    "traffic": "unknown",
+    "dns": "unknown",
+    "timestamps": "unknown",
+    "bandwidth": "unknown",
+    "ip": "unknown",
+    "summary": "There is no formal no-logs policy. The homepage says BelNet does not collect, store or share information about the origin of traffic, but nothing states what an exit node operator can see or keep, and exit nodes are run by independent volunteers. The published exit-node guide configures NAT and port filtering but says nothing about logging."
+  },
+  "privacy": {
+    "anonymousSignup": "yes",
+    "acceptsCash": "no",
+    "acceptsCrypto": "yes",
+    "acceptsMonero": "no",
+    "pgpKey": "unknown"
+  },
+  "technical": {
+    "openvpn": "no",
+    "wireguard": "no",
+    "ikev2": "no",
+    "proprietaryProtocol": "Onion routing over the Low Latency Anonymous Routing Protocol (LLARP), carried by Beldex master nodes, with native UDP routing and .bdx names for hidden services. The published exit-node configuration uses two hops by default.",
+    "multihop": "yes",
+    "obfuscation": "unknown",
+    "killSwitch": "unknown",
+    "ownDns": "yes",
+    "ramOnly": "unknown",
+    "portForwarding": "no",
+    "p2p": "no",
+    "ipv6": "supported",
+    "postQuantum": "no"
+  },
+  "encryption": {
+    "handshake": "Not published in the user documentation"
+  },
+  "transparency": {
+    "openSourceClients": "yes",
+    "audits": [],
+    "transparencyReport": "unknown",
+    "courtTested": "no",
+    "realWorldNoLog": "No independent audit has been published, and no seizure or subpoena case has tested it. The client is open source under GPL-3.0, and the code credits portions of Lokinet, so the implementation can at least be read."
+  },
+  "infra": {
+    "linux": "cli"
+  },
+  "pricing": {
+    "freeTier": "yes",
+    "bestPlanTerm": "No subscription is published. The network is described as incentivised, but the mechanism that pays exit operators is not spelled out."
+  },
+  "ethics": {
+    "contradictoryLogging": "unknown",
+    "falseClaims": "unknown"
+  },
+  "bestFor": [
+    "People already in the Beldex ecosystem who want onion-routed browsing",
+    "Reaching .bdx hidden services alongside ordinary sites",
+    "Anyone who wants an open-source onion router they can read and self-host an exit for"
+  ],
+  "notFor": [
+    "Anyone who needs an audited client or a written no-logs policy",
+    "macOS users, since the client is listed as coming soon",
+    "People who want to know who is paying the exit operator carrying their traffic, which is not documented"
+  ],
+  "pros": [
+    "Onion routing with community-run exit nodes, so no single company carries all traffic",
+    "Open source under GPL-3.0, with the app repository still updated in December 2026",
+    "Published guide for running your own exit node, which blocks SMTP and IRC ports by default",
+    "Supports .bdx hidden services as well as ordinary web browsing"
+  ],
+  "cons": [
+    "No independent security audit has been published",
+    "No formal no-logs policy, and nothing states what an exit operator can see or keep",
+    "The incentive mechanism for exit operators is advertised but never explained",
+    "Beldex International Inc does not state where it is based, so there is no jurisdiction to assess",
+    "No macOS client, and the Windows GUI lags the Android app in version",
+    "Documentation is thin compared with the other networks listed here"
+  ],
+  "notes": "BelNet is the Beldex project's decentralised VPN. It uses LLARP onion routing over Beldex master nodes, and its repository credits portions of Lokinet, from which the code is derived. Traffic reaches ordinary websites through community-run exit nodes, and the project also supports .bdx hidden services. Anyone can run an exit node by following the published guide. What is missing is the accountability layer: there is no audit, no written no-logs policy, no stated jurisdiction for the company behind it, and no explanation of how exit operators are rewarded despite the network being described as incentivised. Listed as infrastructure and not scored, because there is no single operator with a policy or jurisdiction to rate.",
+  "lastVerified": "2026-12-10",
+  "sources": [
+    {
+      "label": "BelNet (official site)",
+      "url": "https://belnet.beldex.io/"
+    },
+    {
+      "label": "BelNet exit node installation guide",
+      "url": "https://belnet.beldex.io/belnet-exit-node-installation.html"
+    },
+    {
+      "label": "Beldex documentation",
+      "url": "https://docs.beldex.io/"
+    },
+    {
+      "label": "Source code (GPL-3.0)",
+      "url": "https://github.com/Beldex-Coin/belnet-app"
+    }
+  ]
+}

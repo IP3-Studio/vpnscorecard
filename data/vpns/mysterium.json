@@ -1,0 +1,128 @@
+{
+  "slug": "mysterium",
+  "name": "Mysterium Network",
+  "website": "https://mysterium.network/",
+  "tagline": "A decentralised network that routes traffic through community-run nodes on residential connections, paid in the MYST token. Built by a Swiss company, with node operation sold as a way to earn from spare bandwidth.",
+  "status": "active",
+  "type": "network",
+  "verified": true,
+  "concerns": [],
+  "mitigating": [],
+  "jurisdiction": {
+    "country": "Switzerland (BlockDev AG, Zug)",
+    "eyes": "none",
+    "enemyOfInternet": "no"
+  },
+  "company": {
+    "parent": "BlockDev AG, Zug, Switzerland. Discovery services are run by NetSys Inc, whose jurisdiction is not stated. Nodes are community-run.",
+    "founded": 2017
+  },
+  "logging": {
+    "traffic": "unknown",
+    "dns": "unknown",
+    "timestamps": "unknown",
+    "bandwidth": "unknown",
+    "ip": "unknown",
+    "summary": "No logging policy for VPN traffic could be found. The published privacy policy covers the website only and says nothing about what the network records or what a node operator can see. Because exits are other people's residential connections, the operator of whichever node carries your traffic is in the same position as an ISP for that traffic."
+  },
+  "privacy": {
+    "anonymousSignup": "unknown",
+    "acceptsCash": "no",
+    "acceptsCrypto": "yes",
+    "acceptsMonero": "unknown",
+    "pgpKey": "unknown"
+  },
+  "technical": {
+    "openvpn": "no",
+    "wireguard": "yes",
+    "ikev2": "no",
+    "proprietaryProtocol": "Traffic is carried over WireGuard between the client and a community-run node. Payments settle on Ethereum and Polygon layer 2.",
+    "multihop": "no",
+    "obfuscation": "unknown",
+    "killSwitch": "unknown",
+    "ownDns": "unknown",
+    "ramOnly": "no",
+    "portForwarding": "unknown",
+    "p2p": "unknown",
+    "ipv6": "unknown",
+    "postQuantum": "no"
+  },
+  "encryption": {
+    "dataCipher": "ChaCha20-Poly1305 (WireGuard)",
+    "handshake": "Curve25519 (WireGuard)"
+  },
+  "transparency": {
+    "openSourceClients": "yes",
+    "audits": [
+      {
+        "firm": "CertiK",
+        "year": 2021,
+        "scope": "MYSTv2 token contract only. No audit of the VPN client or node software was found.",
+        "url": "https://github.com/MysteriumNetwork"
+      }
+    ],
+    "transparencyReport": "unknown",
+    "courtTested": "no",
+    "realWorldNoLog": "There is no published no-logs policy for the network to test, and no seizure or subpoena case has been documented. The only audit found covers the token contract rather than anything that carries traffic."
+  },
+  "infra": {
+    "countries": 135,
+    "linux": "cli"
+  },
+  "pricing": {
+    "freeTier": "no",
+    "bestPlanTerm": "Pay per use in MYST. Pricing is set through the network rather than a published subscription."
+  },
+  "ethics": {
+    "contradictoryLogging": "unknown",
+    "falseClaims": "unknown"
+  },
+  "bestFor": [
+    "People who want a residential exit IP rather than a datacentre range",
+    "Reaching services in a specific city, since exits can be chosen by location",
+    "Node operators who want to earn from spare bandwidth"
+  ],
+  "notFor": [
+    "Anyone who needs a written no-logs policy, because none covering VPN traffic could be found",
+    "People who want a named, accountable party responsible for the exit carrying their traffic",
+    "Anyone who wants an audited client: the only audit found covers the token contract"
+  ],
+  "pros": [
+    "Large network of community-run nodes with residential IPs across many countries",
+    "WireGuard throughout, with node software open source under GPL-3.0",
+    "Actively developed: the main node repository was still being updated in December 2026",
+    "Node operation is presented as a deliberate setup process rather than something bundled into ordinary use"
+  ],
+  "cons": [
+    "No published logging policy for VPN traffic: the privacy policy covers the website only",
+    "Whoever runs the node carrying your traffic sees its destinations, as an ISP would",
+    "We could not confirm from the public documentation whether running the consumer app can ever make a user's own connection an exit, which matters given what happened with Hola",
+    "No independent audit of the client or node software",
+    "The consumer app at mysteriumvpn.com is presented on the project's own site as a partner product, so who is responsible for it is unclear",
+    "The website still carries a 2024 copyright notice, which makes its maintenance status harder to read than the code's"
+  ],
+  "notes": "Mysterium is a protocol and node network rather than a VPN company. BlockDev AG in Zug develops it, NetSys Inc runs discovery services, and the nodes that carry traffic are run by community operators who earn MYST. Exits sit on residential connections, which is the selling point for reaching services that block datacentre ranges, and is also the main thing to understand before using it: the node operator is in an ISP-like position for the traffic they carry. The project's own site lists the consumer app, Mysterium VPN, among partner products rather than as a first-party release. Listed as infrastructure and not scored, because there is no single operator with a no-logs policy or jurisdiction to rate, and no published logging policy for the network at all.",
+  "lastVerified": "2026-12-10",
+  "sources": [
+    {
+      "label": "Mysterium Network (official site)",
+      "url": "https://mysterium.network/"
+    },
+    {
+      "label": "Mysterium for developers",
+      "url": "https://www.mysterium.network/developers"
+    },
+    {
+      "label": "MYST token",
+      "url": "https://www.mysterium.network/token"
+    },
+    {
+      "label": "Privacy policy (website only)",
+      "url": "https://www.mysterium.network/privacypolicy"
+    },
+    {
+      "label": "Node source code (GPL-3.0)",
+      "url": "https://github.com/mysteriumnetwork/node"
+    }
+  ]
+}
