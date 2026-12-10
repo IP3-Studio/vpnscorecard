@@ -70,6 +70,14 @@ export const VpnSchema = z.object({
   website: z.url(),
   /** Short one-liner shown on cards and the detail header. */
   tagline: z.string().optional(),
+  /**
+   * Short marker (a few words) for a provider whose traffic does not exit
+   * from servers it runs itself, e.g. a white-labelled network or member-run
+   * exits. Shown in the comparison grid so the architecture is visible
+   * without opening the detail page. It does not affect scoring or which
+   * table the entry appears in.
+   */
+  architectureTag: z.string().max(24).optional(),
   status: Status.default("active"),
   /** Product category (provider / mixnet / network). Network / mesh tools are not scored. */
   type: VpnType.default("provider"),

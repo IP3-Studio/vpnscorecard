@@ -3,6 +3,7 @@
   "name": "Ivacy VPN",
   "website": "https://www.ivacy.com",
   "tagline": "A budget Singapore-branded VPN that merged into sister brand PureVPN in 2024 and now runs on PureVPN's network.",
+  "architectureTag": "PureVPN network",
   "status": "active",
   "verified": true,
   "jurisdiction": {

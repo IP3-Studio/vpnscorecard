@@ -3,6 +3,7 @@
   "name": "Mozilla VPN",
   "website": "https://www.mozilla.org/products/vpn/",
   "tagline": "A WireGuard-based VPN from Mozilla that runs on Mullvad's server network, sold as a privacy-focused subscription.",
+  "architectureTag": "Mullvad network",
   "status": "active",
   "verified": true,
   "jurisdiction": {
